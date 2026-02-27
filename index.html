@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Socratic Method - Question Ladder</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+  #ladder { max-width: 600px; margin: auto; }
+  .question { background: #fff; padding: 20px; margin: 10px 0; border-radius: 8px; }
+  button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+  #score { font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="ladder">
+  <h1>Question Ladder</h1>
+  <p>Score: <span id="score">0</span></p>
+  <div class="question" id="questionBox"></div>
+  <div id="answers"></div>
+</div>
+
+<script>
+const questions = [
+  {q:"What weighs more, 1 kg of iron or 1 kg of feathers?", a:["They weigh the same","Iron","Feathers"], correct:0},
+  {q:"If a tree falls in a forest and no one hears it, does it make a sound?", a:["Yes","No","Depends on perspective"], correct:2},
+  {q:"Which is more important: intention or consequence?", a:["Intention","Consequence","Both"], correct:2},
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion(){
+  if(current >= questions.length){
+    document.getElementById("questionBox").innerHTML = "🎉 Ladder Completed! Final Score: " + score;
+    document.getElementById("answers").innerHTML = "";
+    return;
+  }
+  const q = questions[current];
+  document.getElementById("questionBox").innerText = q.q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  
+  q.a.forEach((answerText, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = answerText;
+    btn.addEventListener("click", () => checkAnswer(index));
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected){
+  if(selected === questions[current].correct) score++;
+  current++;
+  document.getElementById("score").innerText = score;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
